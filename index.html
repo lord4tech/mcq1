@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Signs MCQ</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 300;
+        }
+
+        .quiz-container {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+            margin: 2rem auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .progress {
+            margin-bottom: 1rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #eef2f5;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .choice-btn {
+            background-color: #f1f2f6;
+            border: 2px solid #dfe4ea;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .choice-btn:hover {
+            background-color: #eccc68;
+            border-color: #ffa502;
+        }
+
+        .choice-btn.correct {
+            background-color: #2ed573;
+            border-color: #2ed573;
+            color: white;
+        }
+
+        .choice-btn.wrong {
+            background-color: #ff4757;
+            border-color: #ff4757;
+            color: white;
+        }
+
+        .controls {
+            margin-top: 1.5rem;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .result-container h2 {
+            color: var(--primary);
+        }
+        
+        .restart-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Clinical Signs Diagnosis</h1>
+    </header>
+
+    <div class="quiz-container" id="quiz">
+        <div class="progress" id="progress">Question 1 of ?</div>
+        
+        <div class="img-container">
+            <img id="question-img" src="" alt="Clinical Sign">
+        </div>
+
+        <div class="choices" id="choices">
+            <!-- Choices will be injected here -->
+        </div>
+
+        <div class="controls">
+            <button class="next-btn" id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <div class="quiz-container result-container" id="result">
+        <h2>Quiz Completed!</h2>
+        <p id="score-text">You scored X out of Y</p>
+        <button class="restart-btn" id="restart-btn">Restart Quiz</button>
+    </div>
+
+    <script>
+        const quizData = [{"image": "pdf_images/page35_img1.jpeg", "choices": ["Pitting Edema", "White Nails", "Precordial Palpation", "DTR Assessment"], "answer": "Precordial Palpation"}, {"image": "pdf_images/page28_img4.jpeg", "choices": ["Peripheral Edema", "Hypercortisolism", "Lung Percussion Map", "Erythema Marginatum"], "answer": "Erythema Marginatum"}, {"image": "pdf_images/page75_img2.jpeg", "choices": ["Neurological Overview", "Glossopharyngeal & Vagus Nerve", "Cardiac Auscultation", "Cranial Nerve VIII"], "answer": "Cranial Nerve VIII"}, {"image": "pdf_images/page27_img2.jpeg", "choices": ["Cerebellar Coordination Test", "Delayed Capillary Refill", "Color Vision Assessment - CN II", "Lung Percussion Map"], "answer": "Delayed Capillary Refill"}, {"image": "pdf_images/page28_img7.jpeg", "choices": ["Glossopharyngeal & Vagus Nerve", "Color Vision Assessment - CN II", "Conjunctival Hemorrhage", "Lung Percussion Map"], "answer": "Conjunctival Hemorrhage"}, {"image": "pdf_images/page11_img3.jpeg", "choices": ["Palmar Erythema", "Peri-Orbital Edema", "Spoon Nails", "Splinter Hemorrhages"], "answer": "Splinter Hemorrhages"}, {"image": "pdf_images/page35_img4.jpeg", "choices": ["Anemia (Palmar)", "Subcutaneous Nodules", "Scleral Icterus", "Cardiac Auscultation"], "answer": "Cardiac Auscultation"}, {"image": "pdf_images/page44_img3.jpeg", "choices": ["Color Vision Assessment - CN II", "Peripheral Cyanosis", "Pitting Edema", "Lung Percussion"], "answer": "Lung Percussion"}, {"image": "pdf_images/page11_img4.jpeg", "choices": ["Peripheral Cyanosis", "Lung Percussion", "Mitral Facies", "Janeway Lesions"], "answer": "Peripheral Cyanosis"}, {"image": "pdf_images/page12_img5.jpeg", "choices": ["Glossopharyngeal & Vagus Nerve Assessment", "Arterial Pulse Palpation", "Plantar Reflex", "Portal Hypertension"], "answer": "Arterial Pulse Palpation"}, {"image": "pdf_images/page76_img4.jpeg", "choices": ["Malar Flush / Mitral Facies", "Arterial Pulse Assessment", "Cerebellar Coordination Test", "Visceral Referred Pain"], "answer": "Cerebellar Coordination Test"}, {"image": "pdf_images/page48_img2.jpeg", "choices": ["Respiratory Assessment", "Delayed Capillary Refill", "Cerebellar Coordination Test", "Osler Nodes"], "answer": "Respiratory Assessment"}, {"image": "pdf_images/page76_img5.jpeg", "choices": ["Arterial Pulse Assessment", "Xanthelasma", "Sensory Ataxia / Proprioception Test", "Delayed Capillary Refill"], "answer": "Sensory Ataxia / Proprioception Test"}, {"image": "pdf_images/page35_img2.jpeg", "choices": ["Lung Percussion Map", "Splinter Hemorrhages", "DTR Assessment", "Precordial Palpation"], "answer": "Precordial Palpation"}, {"image": "pdf_images/page56_img3.jpeg", "choices": ["Neurological Overview", "Portal Hypertension", "Anemia (Palmar)", "Delayed Capillary Refill"], "answer": "Portal Hypertension"}, {"image": "pdf_images/cropped_mitral_facies.jpeg", "choices": ["Malar Flush / Mitral Facies", "Peripheral Cyanosis", "Scleral Icterus", "Digital Clubbing"], "answer": "Malar Flush / Mitral Facies"}, {"image": "pdf_images/page76_img3.jpeg", "choices": ["Neurological Overview", "Pitting Edema", "Osler Nodes", "Visceral Referred Pain"], "answer": "Visceral Referred Pain"}, {"image": "pdf_images/page12_img6.jpeg", "choices": ["Portal Hypertension", "Arterial Pulse Palpation", "Jaundice / Icterus", "Conjunctival Hemorrhage"], "answer": "Arterial Pulse Palpation"}, {"image": "pdf_images/page12_img1.jpeg", "choices": ["Anemia (Conjunctival)", "Jaundice / Icterus", "Cardiac Auscultation", "Mitral Facies"], "answer": "Anemia (Conjunctival)"}, {"image": "pdf_images/page27_img6.jpeg", "choices": ["Arterial Pulse Palpation", "Peripheral Cyanosis", "Color Vision Assessment - CN II", "Roth's Spots"], "answer": "Peripheral Cyanosis"}, {"image": "pdf_images/page75_img1.jpeg", "choices": ["DTR Assessment", "Lung Percussion", "Peripheral Edema", "Cranial Nerve XI Assessment"], "answer": "Cranial Nerve XI Assessment"}, {"image": "pdf_images/page84_img3.jpeg", "choices": ["Lung Percussion", "Precordial Palpation", "Malar Flush / Mitral Facies", "Hypercortisolism"], "answer": "Hypercortisolism"}, {"image": "pdf_images/page28_img5.jpeg", "choices": ["Arterial Pulse Palpation", "Central Cyanosis", "Pitting Edema", "Subcutaneous Nodules"], "answer": "Subcutaneous Nodules"}, {"image": "pdf_images/cropped_visual_field.jpeg", "choices": ["Confrontation Visual Field Test - CN II", "Lung Percussion", "Subcutaneous Nodules", "Peri-Orbital Edema"], "answer": "Confrontation Visual Field Test - CN II"}, {"image": "pdf_images/page12_img3.jpeg", "choices": ["Peri-Orbital Edema", "Xanthelasma", "DTR Assessment", "Central Cyanosis"], "answer": "Central Cyanosis"}, {"image": "pdf_images/page28_img8.jpeg", "choices": ["Peripheral Edema", "DTR Assessment", "Roth's Spots", "Cranial Nerve VIII"], "answer": "Roth's Spots"}, {"image": "pdf_images/page28_img12.jpeg", "choices": ["Pitting Edema", "White Nails", "Respiratory Assessment", "Lung Auscultation Landmarks"], "answer": "Pitting Edema"}, {"image": "pdf_images/cropped_pulse_palpation.jpeg", "choices": ["Spoon Nails", "Arterial Pulse Assessment", "Peripheral Edema", "Splinter Hemorrhages"], "answer": "Arterial Pulse Assessment"}, {"image": "pdf_images/page12_img4.jpeg", "choices": ["Peripheral Edema", "Plantar Reflex", "Scleral Icterus", "Malar Flush / Mitral Facies"], "answer": "Peripheral Edema"}, {"image": "pdf_images/page35_img3.jpeg", "choices": ["Xanthelasma", "Cardiac Auscultation", "Plantar Reflex", "Anemia (Conjunctival)"], "answer": "Cardiac Auscultation"}, {"image": "pdf_images/page27_img1.jpeg", "choices": ["Glossopharyngeal & Vagus Nerve", "Precordial Palpation", "Digital Clubbing", "Spoon Nails"], "answer": "Digital Clubbing"}, {"image": "pdf_images/page75_img3.jpeg", "choices": ["Cerebellar Coordination Test", "Cranial Nerve VIII", "Glossopharyngeal & Vagus Nerve", "Central Cyanosis"], "answer": "Glossopharyngeal & Vagus Nerve"}, {"image": "pdf_images/page11_img6.jpeg", "choices": ["White Nails", "Delayed Capillary Refill", "Respiratory Assessment", "Xanthelasma"], "answer": "White Nails"}, {"image": "pdf_images/page11_img5.jpeg", "choices": ["Sensory Dermatome Chart", "Lung Percussion", "Neurological Overview", "Spoon Nails"], "answer": "Spoon Nails"}, {"image": "pdf_images/page50_img2.jpeg", "choices": ["GI System Overview", "Roth's Spots", "Anemia (Palmar)", "Anemia (Conjunctival)"], "answer": "GI System Overview"}, {"image": "pdf_images/page76_img1.jpeg", "choices": ["Splinter Hemorrhages", "DTR Assessment", "Arterial Pulse Palpation", "Neurological Overview"], "answer": "DTR Assessment"}, {"image": "pdf_images/cropped_color_vision.jpeg", "choices": ["Neurological Overview", "Portal Hypertension", "Color Vision Assessment - CN II", "Malar Flush / Mitral Facies"], "answer": "Color Vision Assessment - CN II"}, {"image": "pdf_images/cropped_posterior_auscultation_sites.jpeg", "choices": ["Lung Auscultation Landmarks", "Cerebellar Coordination Test", "Lung Percussion", "Arterial Pulse Assessment"], "answer": "Lung Auscultation Landmarks"}, {"image": "pdf_images/page11_img1.jpeg", "choices": ["Peripheral Edema", "Visceral Referred Pain", "GI System Overview", "Digital Clubbing"], "answer": "Digital Clubbing"}, {"image": "pdf_images/page11_img2.jpeg", "choices": ["Subcutaneous Nodules", "DTR Assessment", "Delayed Capillary Refill", "Spoon Nails"], "answer": "Delayed Capillary Refill"}, {"image": "pdf_images/page27_img3.jpeg", "choices": ["Anemia (Conjunctival)", "Lung Percussion Map", "Splinter Hemorrhages", "Color Vision Assessment - CN II"], "answer": "Splinter Hemorrhages"}, {"image": "pdf_images/page27_img5.jpeg", "choices": ["Peripheral Cyanosis", "Janeway Lesions", "Peri-Orbital Edema", "Spoon Nails"], "answer": "Janeway Lesions"}, {"image": "pdf_images/page28_img6.jpeg", "choices": ["Malar Flush / Mitral Facies", "Scleral Icterus", "Visceral Referred Pain", "Erythema Marginatum"], "answer": "Scleral Icterus"}, {"image": "pdf_images/page11_img7.jpeg", "choices": ["Palmar Erythema", "Janeway Lesions", "Glossopharyngeal & Vagus Nerve", "Precordial Palpation"], "answer": "Palmar Erythema"}, {"image": "pdf_images/page11_img9.jpeg", "choices": ["Cranial Nerve VIII", "Jaundice / Icterus", "Malar Flush / Mitral Facies", "Visceral Referred Pain"], "answer": "Jaundice / Icterus"}, {"image": "pdf_images/page45_img1.jpeg", "choices": ["Delayed Capillary Refill", "Peripheral Edema", "Cranial Nerve XI Assessment", "Lung Percussion Map"], "answer": "Lung Percussion Map"}, {"image": "pdf_images/page28_img9.jpeg", "choices": ["Roth's Spots", "Portal Hypertension", "Xanthelasma", "Central Cyanosis"], "answer": "Xanthelasma"}, {"image": "pdf_images/page76_img2.jpeg", "choices": ["Visceral Referred Pain", "Hypercortisolism", "Plantar Reflex", "Peripheral Cyanosis"], "answer": "Plantar Reflex"}, {"image": "pdf_images/cropped_dermatomes.jpeg", "choices": ["Plantar Reflex", "Mitral Facies", "Portal Hypertension", "Sensory Dermatome Chart"], "answer": "Sensory Dermatome Chart"}, {"image": "pdf_images/cropped_gag_reflex.jpeg", "choices": ["Confrontation Visual Field Test - CN II", "Glossopharyngeal & Vagus Nerve Assessment", "Visceral Referred Pain", "Pitting Edema"], "answer": "Glossopharyngeal & Vagus Nerve Assessment"}, {"image": "pdf_images/cropped_caput_medusae.jpeg", "choices": ["Precordial Palpation", "Dilated Periumbilical Veins / Portal Hypertension", "Osler Nodes", "Xanthelasma"], "answer": "Dilated Periumbilical Veins / Portal Hypertension"}, {"image": "pdf_images/page28_img11.jpeg", "choices": ["DTR Assessment", "Mitral Facies", "Palmar Erythema", "Lung Percussion Map"], "answer": "Mitral Facies"}, {"image": "pdf_images/page44_img2.jpeg", "choices": ["Scleral Icterus", "Respiratory Assessment", "Cranial Nerve XI Assessment", "Precordial Palpation"], "answer": "Respiratory Assessment"}, {"image": "pdf_images/page28_img10.jpeg", "choices": ["Peri-Orbital Edema", "Central Cyanosis", "Plantar Reflex", "Cranial Nerve VIII"], "answer": "Central Cyanosis"}, {"image": "pdf_images/page11_img8.jpeg", "choices": ["Anemia (Palmar)", "Lung Percussion", "Respiratory Assessment", "Arterial Pulse Palpation"], "answer": "Anemia (Palmar)"}, {"image": "pdf_images/page27_img4.jpeg", "choices": ["Plantar Reflex", "Cranial Nerve XI Assessment", "Arterial Pulse Assessment", "Osler Nodes"], "answer": "Osler Nodes"}, {"image": "pdf_images/page12_img2.jpeg", "choices": ["Peri-Orbital Edema", "Confrontation Visual Field Test - CN II", "Mitral Facies", "DTR Assessment"], "answer": "Peri-Orbital Edema"}, {"image": "pdf_images/page75_img6.jpeg", "choices": ["Arterial Pulse Assessment", "Cranial Nerve VIII", "Cranial Nerve II - Visual Acuity", "Cranial Nerve XI Assessment"], "answer": "Cranial Nerve II - Visual Acuity"}, {"image": "pdf_images/page21_img1.jpeg", "choices": ["Radial Pulse Palpation", "Cranial Nerve XI Assessment", "Erythema Marginatum", "Cerebellar Coordination Test"], "answer": "Radial Pulse Palpation"}, {"image": "pdf_images/page61_img2.jpeg", "choices": ["Roth's Spots", "Anemia (Palmar)", "Sensory Ataxia / Proprioception Test", "Neurological Overview"], "answer": "Neurological Overview"}];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        const quizEl = document.getElementById('quiz');
+        const resultEl = document.getElementById('result');
+        const progressEl = document.getElementById('progress');
+        const imgEl = document.getElementById('question-img');
+        const choicesEl = document.getElementById('choices');
+        const nextBtn = document.getElementById('next-btn');
+        const scoreText = document.getElementById('score-text');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function loadQuestion() {
+            answered = false;
+            nextBtn.style.display = 'none';
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            progressEl.textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            imgEl.src = currentQuestion.image;
+            
+            choicesEl.innerHTML = '';
+            
+            currentQuestion.choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.classList.add('choice-btn');
+                btn.textContent = choice;
+                btn.addEventListener('click', () => selectChoice(btn, choice, currentQuestion.answer));
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        function selectChoice(selectedBtn, selectedChoice, correctAnswer) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = choicesEl.querySelectorAll('.choice-btn');
+            
+            if (selectedChoice === correctAnswer) {
+                selectedBtn.classList.add('correct');
+                score++;
+            } else {
+                selectedBtn.classList.add('wrong');
+                // Find correct and highlight it
+                allBtns.forEach(btn => {
+                    if (btn.textContent === correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            nextBtn.style.display = 'block';
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            quizEl.style.display = 'none';
+            resultEl.style.display = 'block';
+            scoreText.textContent = `You scored ${score} out of ${quizData.length}`;
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentQuestionIndex = 0;
+            score = 0;
+            // Optionally shuffle again
+            // quizData.sort(() => Math.random() - 0.5);
+            quizEl.style.display = 'flex';
+            resultEl.style.display = 'none';
+            loadQuestion();
+        });
+
+        // Initialize
+        if (quizData.length > 0) {
+            loadQuestion();
+        } else {
+            quizEl.innerHTML = "<h2>No questions available.</h2>";
+        }
+
+    </script>
+</body>
+</html>
